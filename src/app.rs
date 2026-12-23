@@ -22,7 +22,6 @@ pub fn App() -> impl IntoView {
                         <p>"個人で開発したアプリと、旅や日常で撮った写真をまとめています。"</p>
                     </div>
                     <div class="hero-index" aria-label="目次">
-                        <img src="photos/wheel.jpg" alt="青空と観覧車" style="width:100%;height:auto;margin:0 0 11px;"/>
                         <a href="#works"><span>"01"</span>"個人開発"<span>"↘"</span></a>
                         <a href="#photos"><span>"02"</span>"写真"<span>"↘"</span></a>
                     </div>
