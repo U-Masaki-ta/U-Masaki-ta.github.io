@@ -105,7 +105,6 @@ fn Gallery() -> impl IntoView {
                     }
                 >
                     <img src=photo.src alt=photo.alt loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;object-fit:contain;"/>
-                    <span class="caption">{photo.title}<small>{photo.category}</small></span>
                 </button>
             }
         })
@@ -133,7 +132,7 @@ fn Gallery() -> impl IntoView {
                 </Show>
                 {cards}
             </div>
-            <dialog node_ref=viewer aria-labelledby="viewer-title"
+            <dialog node_ref=viewer aria-label="写真の拡大表示"
                 on:close=move |_| set_selected.set(None)
                 on:keydown=move |ev: web_sys::KeyboardEvent| match ev.key().as_str() {
                     "ArrowLeft" => { ev.prevent_default(); move_photo(Direction::Previous); }
@@ -141,8 +140,7 @@ fn Gallery() -> impl IntoView {
                     _ => {}
                 }
             >
-                <div class="viewer-header">
-                    <strong id="viewer-title">{move || selected.get().and_then(|i| PHOTOS.get(i)).map(|p| p.title).unwrap_or("")}</strong>
+                <div class="viewer-header" style="justify-content:flex-end;">
                     <button type="button" autofocus=true on:click=move |_| {
                         if let Some(dialog) = viewer.get_untracked() { dialog.close(); }
                     }>"閉じる ×"</button>
