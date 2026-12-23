@@ -34,6 +34,17 @@ pub fn App() -> impl IntoView {
                         <div class="eyebrow">"03 / About"</div>
                         <h2 id="about-title">"このサイトについて"</h2>
                     </div></div>
+                    <a href="https://github.com/U-Masaki-ta"
+                        aria-label="GitHubプロフィール U-Masaki-ta"
+                        style="display:inline-flex;align-items:center;gap:12px;margin:0 0 26px;text-decoration:none;color:inherit;">
+                        <img src="https://avatars.githubusercontent.com/u/57409339?v=4"
+                            alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer"
+                            style="width:48px;height:48px;object-fit:cover;border-radius:50%;border:1px solid var(--line);"/>
+                        <span style="display:block;line-height:1.4;">
+                            <strong style="font-family:Georgia,serif;font-size:18px;font-weight:500;">"U-Masaki-ta"</strong>
+                            <small style="display:block;font-size:12px;color:var(--muted);">"GitHub プロフィール ↗"</small>
+                        </span>
+                    </a>
                     <div class="about">
                         <article class="about-panel"><h3>"Development"</h3><p>"個人開発を楽しみながら、日々の暮らしに使えるWebアプリを制作しています。"</p></article>
                         <article class="about-panel"><h3>"Photography"</h3><p>"旅先の風景や街の光など、心に残ったものを写真に収めています。"</p></article>
