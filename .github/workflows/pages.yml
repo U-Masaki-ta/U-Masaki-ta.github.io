@@ -1,0 +1,56 @@
+name: ポートフォリオの検証と公開
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust と WASM の準備
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup component add rustfmt
+          rustup target add wasm32-unknown-unknown
+      - name: Trunk の準備
+        run: |
+          curl -fLsS https://github.com/trunk-rs/trunk/releases/download/v0.22.3/trunk-x86_64-unknown-linux-musl.tar.gz -o /tmp/trunk.tar.gz
+          echo "8c2ace46d7aac385096fee7e6905047a6b449b7917031f2b91e9a1caf437b827  /tmp/trunk.tar.gz" | sha256sum -c -
+          tar xzf /tmp/trunk.tar.gz -C "$HOME/.cargo/bin" trunk
+      - name: 検証
+        run: |
+          cargo fmt --check
+          cargo test --locked --lib
+          cargo check --locked --target wasm32-unknown-unknown
+      - name: ビルド
+        run: trunk build --release --public-url / --locked
+      - name: Pages の設定確認
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: 公開用成果物
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pages に公開
+        id: deployment
+        uses: actions/deploy-pages@v4
