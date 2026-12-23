@@ -1,0 +1,14 @@
+[package]
+name = "portfolio"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+leptos = { version = "=0.8.23", features = ["csr"] }
+web-sys = { version = "0.3", features = ["HtmlDialogElement", "KeyboardEvent", "Event"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
